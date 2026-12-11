@@ -1,0 +1,2 @@
+a982ce0327e74c2209836a30bc61ebab8ca741620dbcb4a4dc21a91b91a0527c  ../experiments/SL-CYD01-EXP001/firmware.bin
+33bf148c52f5f96802ef3818a82c49ecdd62cd7838a6fefc7ed5466a0112f642  ../experiments/SL-CYD01-EXP004/firmware.bin

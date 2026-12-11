@@ -1,0 +1,20 @@
+diff --git a/src/main.cpp b/src/main.cpp
+index 3899804..6228df0 100644
+--- a/src/main.cpp
++++ b/src/main.cpp
+@@ -6488,12 +6488,12 @@ void setup() {
+     // genuinely separate HSPI peripheral on pins that don't overlap
+     // the display's VSPI pins at all, so there's no GPIO-matrix
+     // conflict either way.
+-    CapTouch::begin(CAP_SDA, CAP_SCL, CAP_RST);
+-    usingCapTouch = CapTouch::probe();
++    // SL-CYD01-EXP001: bypass capacitive probe
++usingCapTouch = false;
+     if (usingCapTouch) {
+         Serial.println("Capacitive touch (CST816/820) detected -- JC2432W328C-style board.");
+     } else {
+-        Wire.end();
++       //  Wire.end(); // SL: I2C not initialized
+         Serial.println("No capacitive touch found -- assuming resistive XPT2046.");
+         touchSPI.begin(TOUCH_SCK, TOUCH_MISO, TOUCH_MOSI, TOUCH_CS);
+         touch.begin(touchSPI);
