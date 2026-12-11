@@ -13,7 +13,7 @@ A Systems Lab build report for the SquachWatch firmware featured by WARCHALK. Th
 | Web clock setup | Time and US Central sent twice without acknowledgement |
 | microSD | 63.2 GB FAT32 card inserted and no on-screen error. Mount and writes unverified. |
 
-The installed firmware version was not independently confirmed on the successful attempt. Touch response and repeatable cold boot remain open.
+The installed firmware version was not independently confirmed on the successful attempt. Subsequent touchscreen and cold-boot testing is documented in the investigation closeout below.
 
 - [Installation report](docs/installation.md)
 - [Hardware and evidence](docs/hardware.md)
@@ -27,6 +27,8 @@ The installed firmware version was not independently confirmed on the successful
 ### CYD01: GUITION V1.4 / ILI9341
 
 **Status: Investigation closed.**
+
+MicroSD testing is deferred. CYD02 will initially operate without a microSD card. Persistent logging without SD storage has not been validated.
 
 The original board successfully renders the display and detects physical touch input, but touchscreen calibration remains unsuccessful.
 
@@ -59,7 +61,23 @@ Both calibration attempts failed despite reasonably repeatable raw measurements.
 
 A second board, designated CYD02, successfully operated SquachWatch v1.50.0 using the ST7789 firmware variant.
 
+CYD02 operated using unmodified upstream SquachWatch v1.50.0 firmware. No experimental source changes were required.
+
 CYD02 passed five consecutive cold-boot tests with functional display and touchscreen operation.
+
+Cold-boot procedure: power on, verify display and touchscreen operation, disconnect USB power, wait 30 seconds, reconnect power, and repeat. All five cycles were successful.
+
+### Hardware Comparison
+
+| Feature | CYD01 - GUITION V1.4 | CYD02 - Alternate CYD |
+| --- | --- | --- |
+| Firmware profile | ILI9341 | ST7789 |
+| Display | Working | Working |
+| Physical touch detection | Confirmed | Confirmed |
+| Calibration | Failed | Passed |
+| Cold boot | Not fully validated | 5/5 passed |
+| microSD | Unverified | Initialization failed |
+| Assigned role | Experimental | Operational |
 
 ### Conclusion
 
@@ -67,12 +85,24 @@ Hardware-related touch distortion is suspected but has not been conclusively iso
 
 Calibration tolerances were not increased simply to force acceptance.
 
+### Builder Recommendation
+
+Based on the two boards tested, we recommend the ST7789-compatible CYD for builders seeking a straightforward SquachWatch installation. This limited sample does not establish a widespread GUITION V1.4 defect.
+
 ### Final Disposition
 
 - CYD01 retained for future non-touch applications.
 - EXP004 firmware remains installed on CYD01.
 - Experimental source changes, firmware and diagnostic logs are archived locally.
 - Future SquachWatch testing will use CYD02.
+
+### Experimental Evidence
+
+- [EXP001 source patch](experiments/EXP001.patch)
+- [EXP004 source patch](experiments/EXP004.patch)
+- [Firmware SHA-256 checksums](experiments/SHA256SUMS.txt)
+
+EXP004 contains cumulative experimental changes. Firmware binaries remain archived locally.
 
 ### Attribution
 
